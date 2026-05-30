@@ -217,7 +217,24 @@ def page_exercise():
         level = min(st.session_state.hint_level, len(ex.hints)) - 1
         st.info(f"💡 提示 {level+1}/{len(ex.hints)}：{ex.hints[level]}")
 
-    code = st.text_area("在这里写你的 Python 代码：", value=ex.starter_code, height=200, key=f"code_{selected_id}")
+    st.markdown("**在这里写你的 Python 代码：**")
+    try:
+        from streamlit_ace import st_ace
+        code = st_ace(
+            value=ex.starter_code,
+            language="python",
+            theme="monokai",
+            font_size=14,
+            tab_size=4,
+            show_gutter=True,
+            show_print_margin=False,
+            wrap=False,
+            auto_update=True,
+            height=250,
+            key=f"ace_{selected_id}",
+        )
+    except ImportError:
+        code = st.text_area("", value=ex.starter_code, height=200, key=f"code_{selected_id}")
 
     col1, col2 = st.columns([1, 1])
     with col1:
